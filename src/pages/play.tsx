@@ -7,6 +7,7 @@ import GameGrid from "@/components/GameGrid";
 import Button from "@/components/Button";
 import Toggle from "@/components/Toggle";
 import Image from "next/image";
+import StatsModal from "@/components/StatsModal";
 
 import { Tooltip } from "react-tooltip";
 import "react-tooltip/dist/react-tooltip.css";
@@ -31,6 +32,7 @@ import {
   removeDuplicates,
   shuffle,
   createAlert,
+  shareResults,
 } from "@/utility";
 
 import { Game, GuessedLetter } from "@/types";
@@ -291,12 +293,11 @@ export default function Play() {
           // check if all are solved
           const solvedCount = newGames.filter((g) => g.solved).length;
           if (solvedCount >= newGames.length) {
-            setAnswersVisible(true);
-            createAlert(
-              "Congratulations! You just solved every possible wordle game! Now go do something better with your time.",
-              "green",
-              "long",
+            setStatsModalTitle("Congratulations!");
+            setStatsModalSubtitle(
+              "You solved every Wordle! See and share your results below.",
             );
+            setStatsModalVisible(true);
           }
 
           return newGames;
@@ -425,14 +426,37 @@ export default function Play() {
   const keyboardRow2 = ["A", "S", "D", "F", "G", "H", "J", "K", "L"];
   const keyboardRow3 = ["Z", "X", "C", "V", "B", "N", "M"];
 
+  const [statsModalVisible, setStatsModalVisible] = useState<boolean>(false);
+  const [statsModalTitle, setStatsModalTitle] = useState<string>("Statistics");
+  const [statsModalSubtitle, setStatsModalSubtitle] = useState<string>("");
+
   return (
     <>
       <CommonHead />
 
+      {statsModalVisible && (
+        <StatsModal
+          visibility={statsModalVisible}
+          titleText={statsModalTitle}
+          subtitleText={statsModalSubtitle}
+          onConfirm={(wordEfficacies) =>
+            shareResults(
+              games.filter((game) => game.solved).length,
+              games.length,
+              guessedWords.length,
+              wordEfficacies,
+            )
+          }
+          onCancel={() => setStatsModalVisible(false)}
+          games={games}
+          guessedWords={guessedWords}
+        />
+      )}
+
       <div
         className={`${
           dataLoaded ? "invisible-fade" : "visible-fade"
-        } absolute top-1/2 left-1/2 z-99 -translate-x-1/2 -translate-y-1/2 transform rounded-xl bg-linear-to-br from-yellow-50/80 to-green-50/80 px-6 py-4 shadow-md transition dark:shadow-white/10`}
+        } absolute top-1/2 left-1/2 z-90 -translate-x-1/2 -translate-y-1/2 transform rounded-xl bg-linear-to-br from-yellow-50/80 to-green-50/80 px-6 py-4 shadow-md transition dark:shadow-white/10`}
       >
         <p className="text-center text-xl font-medium text-neutral-700">
           Loading several thousand games of Wordle...
@@ -440,7 +464,7 @@ export default function Play() {
       </div>
 
       {/* options button floater */}
-      <div className="sticky top-2 z-90 flex w-full justify-end md:top-4">
+      <div className="sticky top-2 z-30 flex w-full justify-end md:top-4">
         <div className="relative w-full">
           <div className="absolute right-2 flex flex-col items-end md:right-4">
             {/* <div className="mb-2 rounded-md bg-neutral-100/70 px-4 py-2 text-center text-xs shadow-sm transition md:mb-4">
@@ -569,7 +593,7 @@ export default function Play() {
                     localStorage.setItem("theme", "dark");
                   }
                 }}
-                text="Use dark theme"
+                text="Switch theme"
                 subtext=""
               />
               <div className="mt-2 border-t border-neutral-300 md:mt-3 dark:border-neutral-700" />
@@ -652,32 +676,32 @@ export default function Play() {
         </div>
       </div>
 
-      <div className="sticky top-2 z-80 flex w-full justify-end md:top-4">
+      <div className="sticky top-2 z-20 flex w-full justify-end md:top-4">
         <div className="relative w-full">
           <div className="absolute left-2 flex flex-col items-start gap-4 md:left-4">
             {/* statistics info floater */}
             <div className="my-anchor-element items-center justify-center rounded-md bg-neutral-100/70 px-4 py-2.5 shadow-sm backdrop-blur-lg transition dark:bg-neutral-800/70 dark:text-neutral-200">
               <div className="text-left text-xs md:text-sm">
-                <h3 className="inline">
+                <span className="inline">
                   <b className="text-sm md:text-base">{guessedWords.length}</b>
-                </h3>
-                <h4 className="ml-1.5 inline text-neutral-500 dark:text-neutral-400">
+                </span>
+                <span className="ml-1.5 inline text-neutral-500 dark:text-neutral-400">
                   guesses
-                </h4>
+                </span>
               </div>
               <div className="mt-0.5 text-left text-xs md:mt-1 md:text-sm dark:border-neutral-700">
-                <h3 className="inline">
+                <span className="inline">
                   <b className="text-sm md:text-base">
                     {games.filter((game) => game.solved).length}
                   </b>{" "}
                   of {games.length}
-                </h3>
-                <h4 className="ml-1.5 inline text-neutral-500 dark:text-neutral-400">
-                  words solved
-                </h4>
+                </span>
+                <span className="ml-1.5 inline text-neutral-500 dark:text-neutral-400">
+                  Wordles solved
+                </span>
               </div>
 
-              <div className="mt-1 flex items-center gap-2">
+              <div className="mt-1 flex items-center gap-1 md:gap-2">
                 {/* words solved progress bar */}
                 <div className="h-max w-full overflow-hidden rounded-full">
                   <div className="relative flex h-4 w-full items-center justify-center bg-neutral-400/30 dark:bg-neutral-600/30">
@@ -700,19 +724,7 @@ export default function Play() {
                 {/* share results button */}
                 <button
                   className="off-toggle min-h-6 min-w-6 rounded-md transition"
-                  onClick={() => {
-                    const text =
-                      "#everydle\nhttps://everydle.jakeo.dev\n" +
-                      `${games.filter((game) => game.solved).length} of ${games.length} Wordles solved in ${guessedWords.length} guesses\n`;
-                    //+ games.map((game) => (game.solved ? "✅" : "⬜")).join("");
-
-                    navigator.clipboard.writeText(text);
-                    createAlert(
-                      "Copied current results to clipboard!",
-                      "neutral",
-                      "short",
-                    );
-                  }}
+                  onClick={() => setStatsModalVisible(true)}
                 >
                   <FontAwesomeIcon
                     icon={faShareNodes}
@@ -767,11 +779,11 @@ export default function Play() {
       </div>
 
       <div className="sticky right-0 bottom-0 left-0">
-        <div id="alertRoot">
+        <div id="alertRoot" className="z-50">
           {/* <Alert id="alert" text="Entered word has already been guessed" color="red" /> */}
         </div>
         {/* keyboard */}
-        <div className="mx-auto w-full rounded-t-xl bg-neutral-100/70 p-2 shadow-sm backdrop-blur-lg sm:p-3 md:w-[26rem] dark:bg-neutral-800/70">
+        <div className="z-10 mx-auto w-full rounded-t-xl bg-neutral-100/70 p-2 shadow-sm backdrop-blur-lg sm:p-3 md:w-[26rem] dark:bg-neutral-800/70">
           <div
             className={`${
               typeInKeyboard ? "" : "hidden"

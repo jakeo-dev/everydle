@@ -203,3 +203,31 @@ export function createAlert(
   );
   timer = setTimeout(() => root?.render(null), length === "long" ? 8000 : 3000);
 }
+
+export function shareResults(
+  numSolvedGames: number,
+  totalGames: number,
+  numGuessedWords: number,
+  wordEfficacies?: Map<string, number>,
+) {
+  const text =
+    `Everydle ${numSolvedGames}/${numGuessedWords} \nhttps://everydle.jakeo.dev\n` +
+    (wordEfficacies
+      ? Array.from(wordEfficacies.values())
+          .map((num) =>
+            num < 1
+              ? "⬛"
+              : num < 2
+                ? "🟥"
+                : num < 50
+                  ? "🟨"
+                  : num < 150
+                    ? "🟩"
+                    : "⭐",
+          )
+          .join("")
+      : "");
+
+  navigator.clipboard.writeText(text);
+  createAlert("Copied current results to clipboard!", "neutral", "short");
+}

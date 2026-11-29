@@ -40,7 +40,7 @@ function Footer() {
             return (
               <span
                 key={i}
-                className={`-ml-4.5 px-8 py-8 text-base italic md:text-lg ${i % 2 ? "slanted-highlight-dark text-white" : "slanted-highlight-light"}`}
+                className={`-ml-4.5 px-8 py-8 text-base italic md:text-lg ${i % 2 ? "slanted-highlight-dark text-white" : "slanted-highlight-light text-black"}`}
               >
                 {quote}
               </span>
