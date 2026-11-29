@@ -293,6 +293,10 @@ export default function Play() {
           // check if all are solved
           const solvedCount = newGames.filter((g) => g.solved).length;
           if (solvedCount >= newGames.length) {
+            setStatsModalTitle("Congratulations!");
+            setStatsModalSubtitle(
+              "You solved every Wordle! See and share your results below.",
+            );
             setStatsModalVisible(true);
           }
 
@@ -423,6 +427,8 @@ export default function Play() {
   const keyboardRow3 = ["Z", "X", "C", "V", "B", "N", "M"];
 
   const [statsModalVisible, setStatsModalVisible] = useState<boolean>(false);
+  const [statsModalTitle, setStatsModalTitle] = useState<string>("Statistics");
+  const [statsModalSubtitle, setStatsModalSubtitle] = useState<string>("");
 
   return (
     <>
@@ -431,7 +437,8 @@ export default function Play() {
       {statsModalVisible && (
         <StatsModal
           visibility={statsModalVisible}
-          subtitleText={`You solved every Wordle! See and share your results below.`}
+          titleText={statsModalTitle}
+          subtitleText={statsModalSubtitle}
           onConfirm={(wordEfficacies) =>
             shareResults(
               games.filter((game) => game.solved).length,
@@ -717,13 +724,7 @@ export default function Play() {
                 {/* share results button */}
                 <button
                   className="off-toggle min-h-6 min-w-6 rounded-md transition"
-                  onClick={() => {
-                    shareResults(
-                      games.filter((game) => game.solved).length,
-                      games.length,
-                      guessedWords.length,
-                    );
-                  }}
+                  onClick={() => setStatsModalVisible(true)}
                 >
                   <FontAwesomeIcon
                     icon={faShareNodes}

@@ -8,6 +8,7 @@ import { faXmark } from "@fortawesome/free-solid-svg-icons";
 
 export default function StatsModal({
   visibility,
+  titleText,
   subtitleText,
   onConfirm,
   onCancel,
@@ -15,6 +16,7 @@ export default function StatsModal({
   guessedWords,
 }: {
   visibility: boolean;
+  titleText: string;
   subtitleText?: string;
   onConfirm?: (wordEfficacies: Map<string, number>) => void;
   onCancel?: () => void;
@@ -90,11 +92,13 @@ export default function StatsModal({
         )}
 
         <h1 className="pr-4 text-lg font-medium text-pretty md:text-xl dark:text-white">
-          Congratulations!
+          {titleText}
         </h1>
-        <p className="mt-4 text-sm text-pretty md:text-base dark:text-neutral-200">
-          {subtitleText}
-        </p>
+        {subtitleText && (
+          <p className="mt-4 text-sm text-pretty md:text-base dark:text-neutral-200">
+            {subtitleText}
+          </p>
+        )}
 
         <div className="mt-6">
           <div className="flex gap-2">
