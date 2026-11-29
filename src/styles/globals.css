@@ -11,30 +11,28 @@
   }
 }
 
-@layer components {
-  .off-toggle {
-    @apply cursor-pointer bg-neutral-400/30 group-active:bg-neutral-400/50 active:bg-neutral-400/50 md:group-hover:bg-neutral-400/40 md:group-active:bg-neutral-400/50 md:hover:bg-neutral-400/40 md:active:bg-neutral-400/50 dark:text-neutral-200;
-  }
+@utility off-toggle {
+  @apply cursor-pointer bg-neutral-400/30 group-active:bg-neutral-400/50 active:bg-neutral-400/50 md:group-hover:bg-neutral-400/40 md:group-active:bg-neutral-400/50 md:hover:bg-neutral-400/40 md:active:bg-neutral-400/50 dark:text-neutral-200;
+}
 
-  .on-toggle {
-    @apply cursor-pointer bg-green-600/60 group-active:bg-green-600/40 md:group-hover:bg-green-600/50 md:group-active:bg-green-600/40 dark:text-neutral-200;
-  }
+@utility on-toggle {
+  @apply cursor-pointer bg-green-600/60 group-active:bg-green-600/40 md:group-hover:bg-green-600/50 md:group-active:bg-green-600/40 dark:text-neutral-200;
+}
 
-  .off-toggle-disabled {
-    @apply cursor-not-allowed bg-neutral-500/10 text-neutral-800/80;
-  }
+@utility off-toggle-disabled {
+  @apply cursor-not-allowed bg-neutral-500/10 text-neutral-800/80;
+}
 
-  .on-toggle-disabled {
-    @apply cursor-not-allowed bg-green-700/30 text-neutral-800/80;
-  }
+@utility on-toggle-disabled {
+  @apply cursor-not-allowed bg-green-700/30 text-neutral-800/80;
+}
 
-  .invisible-fade {
-    @apply invisible opacity-0 transition-all;
-  }
+@utility invisible-fade {
+  @apply invisible opacity-0 transition-all;
+}
 
-  .visible-fade {
-    @apply visible opacity-100 transition-all;
-  }
+@utility visible-fade {
+  @apply visible opacity-100 transition-all;
 }
 
 .fade-edges {
