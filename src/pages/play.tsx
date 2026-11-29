@@ -778,7 +778,7 @@ export default function Play() {
         />
 
         <p className="text-black/50 dark:text-white/50">
-          yeah that's all the wordles
+          {`yeah that's all the wordles`}
         </p>
       </div>
 
