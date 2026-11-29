@@ -776,6 +776,10 @@ export default function Play() {
           moveSolved={moveSolved}
           answersVisible={answersVisible}
         />
+
+        <p className="text-black/50 dark:text-white/50">
+          yeah that's all the wordles
+        </p>
       </div>
 
       <div className="sticky right-0 bottom-0 left-0">
