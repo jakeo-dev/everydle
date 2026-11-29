@@ -152,7 +152,7 @@ export default function StatsModal({
             {Array.from(wordEfficacies.entries()).map(([word, num], i) => (
               <button
                 key={word}
-                className={`group flex h-full flex-1 flex-col bg-white/5 px-[0.3px] pt-2 md:px-[0.5px] ${chartBarVisible === i ? "bg-white/10" : "hover:bg-white/10"}`}
+                className={`group flex h-full flex-1 flex-col bg-black/5 px-[0.3px] pt-2 md:px-[0.5px] dark:bg-white/5 ${chartBarVisible === i ? "bg-black/10 dark:bg-white/10" : "hover:bg-black/10 dark:hover:bg-white/10"}`}
                 onClick={() =>
                   setChartBarVisible((prev) => (prev === i ? null : i))
                 }
