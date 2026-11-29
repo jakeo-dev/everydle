@@ -214,7 +214,7 @@ export function shareResults(
     `Everydle ${numSolvedGames}/${numGuessedWords} \nhttps://everydle.jakeo.dev\n` +
     (wordEfficacies
       ? Array.from(wordEfficacies.entries())
-          .map(([word, num], i) =>
+          .map(([_, num]) =>
             num < 1
               ? "⬛"
               : num < 2
