@@ -11,10 +11,17 @@ function Footer() {
     `"increasingly onerous"`,
     `"wonderfully stupid"`,
     `"made me feel slightly queasy"`,
-    `"very funny"`,
+    //`"very funny"`,
     `"HORRIBLE"`,
     `"evil work"`,
     `"una declaración de guerra a tu tiempo libre"`,
+    `"totally didn't give me a minor existential crisis"`,
+    `"probably deserves a whole session with my therapist"`,
+    `"Please never develop a mobile game"`,
+    `"Wordle is over"`,
+    `"Unfortunately, your submission has been removed from r/InternetIsBeautiful"`,
+    `"ew"`,
+    //`"se recomienda mucha paciencia"`,
   ];
 
   const [width, setWidth] = useState<number | undefined>(undefined);
