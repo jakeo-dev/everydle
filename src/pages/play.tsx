@@ -749,6 +749,10 @@ export default function Play() {
         </div>
       </div>
 
+      <div id="alertRoot" className="fixed top-12 right-0 left-0 z-50">
+        {/* <Alert id="alert" /> */}
+      </div>
+
       <div className="px-8 pt-40 pb-16 md:pt-16">
         <div className="mb-12 flex items-center justify-center gap-4 md:mb-16 md:gap-5">
           <Image
@@ -783,9 +787,6 @@ export default function Play() {
       </div>
 
       <div className="sticky right-0 bottom-0 left-0">
-        <div id="alertRoot" className="z-50">
-          {/* <Alert id="alert" text="Entered word has already been guessed" color="red" /> */}
-        </div>
         {/* keyboard */}
         <div className="z-10 mx-auto w-full rounded-t-xl bg-neutral-100/70 p-2 shadow-sm backdrop-blur-lg sm:p-3 md:w-[26rem] dark:bg-neutral-800/70">
           <div
